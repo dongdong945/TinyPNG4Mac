@@ -17,6 +17,8 @@ class AppConfig {
     static let key_outputDirectory = "outputDirectory"
     static let key_usedQuotaCache = "usedQuotaCache"
     static let key_convertingConfig = "convertingConfig"
+    static let key_skipSamePathEnabled = "skipSamePathEnabled"
+    static let key_skipSameMD5Enabled = "skipSameMD5Enabled"
     
     private static let key_migrated = "migrated"
 
@@ -50,6 +52,10 @@ class AppConfig {
     /// list of target format, empty for don't convert.
     /// Just use the first element so far. Use Array for extension consider.
     private(set) var convertingConfig: [String] = []
+    /// Skip images that have been compressed at the same path
+    private(set) var skipSamePathEnabled: Bool = false
+    /// Skip images that have the same MD5 as previously compressed images
+    private(set) var skipSameMD5Enabled: Bool = false
 
     private var hasMigrated = false
 
@@ -115,6 +121,9 @@ class AppConfig {
             }
             self.convertingConfig = configs
         }
+
+        skipSamePathEnabled = ud.bool(forKey: AppConfig.key_skipSamePathEnabled)
+        skipSameMD5Enabled = ud.bool(forKey: AppConfig.key_skipSameMD5Enabled)
     }
 
     func currentUsedQuota() -> Int? {

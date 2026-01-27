@@ -23,6 +23,9 @@ struct SettingsView: View {
     @AppStorage(AppConfig.key_outputDirectory)
     var outputDirectory: String = AppContext.shared.appConfig.outputDirectoryUrl?.rawPath() ?? ""
 
+    @AppStorage(AppConfig.key_skipSamePathEnabled) var skipSamePathEnabled: Bool = false
+    @AppStorage(AppConfig.key_skipSameMD5Enabled) var skipSameMD5Enabled: Bool = false
+
     @FocusState private var isTextFieldFocused: Bool
 
     @State private var failedToSelectOutputDirectory: Bool = false
@@ -96,11 +99,28 @@ struct SettingsView: View {
                         }
                     }
 
-                    if AppContext.shared.isDebug {
+                    SettingsItem(title: "Deduplication:", desc: "Skip images that have already been compressed.\n\nSkip same path: Skip if the same file path was compressed before.\n\nSkip same MD5: Skip if a file with the same content (MD5 hash) was compressed before.") {
+                        VStack(alignment: .leading) {
+                            Toggle("Skip same path", isOn: $skipSamePathEnabled)
+                            Toggle("Skip same MD5", isOn: $skipSameMD5Enabled)
+                        }
+                    }
+
+                    HStack {
+                        if AppContext.shared.isDebug {
+                            Button {
+                                AppContext.shared.appConfig.clearOutputFolder()
+                            } label: {
+                                Text("[D]Clear output directory")
+                            }
+                        }
+
+                        Spacer()
+
                         Button {
-                            AppContext.shared.appConfig.clearOutputFolder()
+                            CompressionHistoryService.shared.clearAllRecords()
                         } label: {
-                            Text("[D]Clear output directory")
+                            Text("Clear compression history")
                         }
                     }
                 }

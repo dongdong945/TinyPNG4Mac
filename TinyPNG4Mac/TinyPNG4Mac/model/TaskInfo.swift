@@ -31,6 +31,10 @@ class TaskInfo: Identifiable {
     var error: TaskError?
     /// upload / download progress
     var progress: Double = 0
+    /// Reason for skipping this task (when status is .skipped)
+    var skipReason: SkipReason?
+    /// Cached MD5 hash of the original file
+    var originMD5: String?
 
     init(
         id: String,
@@ -131,8 +135,9 @@ extension TaskInfo: Comparable {
             .downloading: 1,
             .created: 2,
             .cancelled: 3,
-            .restored: 4,
-            .completed: 5,
+            .skipped: 4,
+            .restored: 5,
+            .completed: 6,
         ]
 
         return precedence[lhs.status, default: Int.max] < precedence[rhs.status, default: Int.max]
@@ -148,11 +153,17 @@ enum TaskStatus {
     case processing
     case downloading
     case restored
+    case skipped
 }
 
 extension TaskStatus {
     /// In status where considered is finished
     func isFinished() -> Bool {
-        return self == .cancelled || self == .completed || self == .restored
+        return self == .cancelled || self == .completed || self == .restored || self == .skipped
     }
+}
+
+enum SkipReason {
+    case samePath
+    case sameMD5
 }

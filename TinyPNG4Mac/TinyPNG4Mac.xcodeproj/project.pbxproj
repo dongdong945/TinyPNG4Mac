@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		6C1F98FE2CF3082800BF6501 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 6C1F98FD2CF3082800BF6501 /* Alamofire */; };
+		AA63D1E42F2859A0009E358C /* GRDB in Frameworks */ = {isa = PBXBuildFile; productRef = AA63D1E32F2859A0009E358C /* GRDB */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -41,6 +42,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				6C1F98FE2CF3082800BF6501 /* Alamofire in Frameworks */,
+				AA63D1E42F2859A0009E358C /* GRDB in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -84,6 +86,7 @@
 			name = "Tiny Image";
 			packageProductDependencies = (
 				6C1F98FD2CF3082800BF6501 /* Alamofire */,
+				AA63D1E32F2859A0009E358C /* GRDB */,
 			);
 			productName = TinePNG4Mac;
 			productReference = 6CCB4BA52CE7AAB100DAB8A2 /* Tiny Image.app */;
@@ -116,6 +119,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				6C1F98FC2CF3082800BF6501 /* XCRemoteSwiftPackageReference "Alamofire" */,
+				AA63D1E22F2859A0009E358C /* XCRemoteSwiftPackageReference "GRDB" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 6CCB4BA62CE7AAB100DAB8A2 /* Products */;
@@ -282,7 +286,7 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_ASSET_PATHS = "\"TinyPNG4Mac/Preview Content\"";
-				DEVELOPMENT_TEAM = 3MUKZC576Z;
+				DEVELOPMENT_TEAM = H9U6MGAKU6;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -318,7 +322,7 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_ASSET_PATHS = "\"TinyPNG4Mac/Preview Content\"";
-				DEVELOPMENT_TEAM = 3MUKZC576Z;
+				DEVELOPMENT_TEAM = H9U6MGAKU6;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -373,6 +377,14 @@
 				minimumVersion = 5.10.1;
 			};
 		};
+		AA63D1E22F2859A0009E358C /* XCRemoteSwiftPackageReference "GRDB" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/groue/GRDB.swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 7.9.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -380,6 +392,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 6C1F98FC2CF3082800BF6501 /* XCRemoteSwiftPackageReference "Alamofire" */;
 			productName = Alamofire;
+		};
+		AA63D1E32F2859A0009E358C /* GRDB */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA63D1E22F2859A0009E358C /* XCRemoteSwiftPackageReference "GRDB" */;
+			productName = GRDB;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

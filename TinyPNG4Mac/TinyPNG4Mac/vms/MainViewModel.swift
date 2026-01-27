@@ -98,6 +98,35 @@ class MainViewModel: ObservableObject, TPClientCallback {
                     continue
                 }
 
+                // Skip same path check
+                if AppContext.shared.appConfig.skipSamePathEnabled {
+                    let fullPath = originUrl.rawPath()
+                    if CompressionHistoryService.shared.hasCompressedPath(fullPath) {
+                        let task = TaskInfo(originUrl: originUrl)
+                        task.status = .skipped
+                        task.skipReason = .samePath
+                        task.previewImage = loadImagePreviewUsingCGImageSource(from: originUrl, maxDimension: 200)
+                        appendTask(task: task)
+                        continue
+                    }
+                }
+
+                // Skip same MD5 check
+                if AppContext.shared.appConfig.skipSameMD5Enabled {
+                    if let md5 = MD5Utils.md5(of: originUrl) {
+                        if CompressionHistoryService.shared.hasCompressedMD5(md5) {
+                            let task = TaskInfo(originUrl: originUrl)
+                            task.status = .skipped
+                            task.skipReason = .sameMD5
+                            task.originMD5 = md5
+                            task.previewImage = loadImagePreviewUsingCGImageSource(from: originUrl, maxDimension: 200)
+                            appendTask(task: task)
+                            continue
+                        }
+                        // Cache MD5 for later use when recording compression
+                    }
+                }
+
                 if !originUrl.fileExists() {
                     let task = TaskInfo(originUrl: originUrl)
                     task.updateError(error: TaskError.from(message: String(localized: "File does not exists")))

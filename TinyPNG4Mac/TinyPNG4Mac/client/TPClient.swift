@@ -285,6 +285,14 @@ class TPClient {
         task.status = .completed
         task.finalSize = finalFileSize
         task.outputType = outputType
+
+        // Record compression history
+        let originMD5 = task.originMD5 ?? MD5Utils.md5(of: task.originUrl) ?? ""
+        CompressionHistoryService.shared.recordCompression(
+            originPath: task.originUrl.rawPath(),
+            originMD5: originMD5
+        )
+
         notifyTaskUpdated(task)
 
         lock.withLock {

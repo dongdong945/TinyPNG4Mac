@@ -211,7 +211,7 @@ struct TaskRowView: View {
         switch status {
         case .failed:
             Color("textRed")
-        case .cancelled:
+        case .cancelled, .skipped:
             Color("textCaption")
         case .completed:
             Color("textGreen")
@@ -257,10 +257,21 @@ struct TypeConvertTag: View {
 
 extension TaskInfo {
     fileprivate func statusText() -> String {
+        if status == .skipped {
+            if let reason = skipReason {
+                switch reason {
+                case .samePath:
+                    return String(localized: "Skipped (same path)")
+                case .sameMD5:
+                    return String(localized: "Skipped (same MD5)")
+                }
+            }
+            return String(localized: "Skipped")
+        }
         if (status == .uploading || status == .downloading) && progress > 0 {
-            status.displayText() + " (\(formatedProgress()))"
+            return status.displayText() + " (\(formatedProgress()))"
         } else {
-            status.displayText()
+            return status.displayText()
         }
     }
 
@@ -292,6 +303,8 @@ extension TaskStatus {
             String(localized: "Downloading")
         case .restored:
             String(localized: "Restored")
+        case .skipped:
+            String(localized: "Skipped")
         }
     }
 }

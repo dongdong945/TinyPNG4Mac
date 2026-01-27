@@ -95,6 +95,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         FileUtils.initPaths()
+        DatabaseManager.shared.initialize()
 
         if let window = NSApp.windows.first {
             window.titleVisibility = .hidden
